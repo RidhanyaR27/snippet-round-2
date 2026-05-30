@@ -231,7 +231,7 @@ function App() {
     <div className="flex-1 bg-black min-h-screen text-brandText flex flex-col justify-start items-center p-0 md:py-6">
 
       {/* Container simulating high fidelity mobile app layout on desktop */}
-      <div className="w-full max-w-md bg-black min-h-screen md:min-h-[850px] md:max-h-[920px] md:rounded-[40px] md:border-[10px] md:border-zinc-900 md:shadow-[0_0_50px_rgba(255,255,255,0.03)] flex flex-col relative overflow-y-auto overflow-x-hidden scrollbar-thin">
+      <div className="w-full max-w-[402px] bg-black min-h-screen md:min-h-[800px] md:max-h-[850px] md:border-[8px] md:border-[#262628] flex flex-col relative overflow-y-auto overflow-x-hidden scrollbar-thin">
 
         {/* Mobile Status Bar simulation on desktop */}
         <div className="hidden md:flex justify-between items-center px-6 py-2.5 text-[11px] font-medium text-zinc-500 bg-black select-none border-b border-zinc-950">
@@ -243,7 +243,7 @@ function App() {
         </div>
 
         {/* 1. Header (Navbar) */}
-        <header className="flex justify-between items-center px-4 py-4 sticky top-0 bg-black/90 backdrop-blur-md z-30 select-none">
+        <header className="flex justify-between items-center px-5 py-4 sticky top-0 bg-black z-30 select-none border-b border-[#111111]">
           <div className="flex items-center gap-3">
             <button className="p-1 hover:bg-zinc-900 rounded-lg transition-colors">
               <MenuIcon />
@@ -266,9 +266,9 @@ function App() {
             </button>
             <button
               onClick={() => setIsFilterOpen(true)}
-              className={`px-3.5 py-1.5 rounded-full border text-xs font-semibold bg-black transition-all duration-200 ${categoryFilter !== 'All' || entryFilter !== 'All'
+              className={`px-4 py-1.5 rounded-full border border-[#2f3336] text-[10px] font-semibold text-brandText bg-black hover:border-brandPink hover:text-brandPink transition-all duration-200 ${categoryFilter !== 'All' || entryFilter !== 'All'
                 ? 'border-brandPink text-brandPink shadow-[0_0_10px_rgba(240,108,183,0.1)]'
-                : 'border-brandBorder text-brandText hover:border-white'
+                : 'border-[#2f3336] text-brandText hover:border-white'
                 }`}
             >
               filter
@@ -277,14 +277,14 @@ function App() {
         </header>
 
         {/* 2. Interactive Navigation Tabs */}
-        <nav className="flex border-b border-zinc-900 relative z-20 select-none">
+        <nav className="flex border-b border-[#111111] relative z-20 select-none">
           <button
             onClick={() => {
               setActiveTab('your');
               setCategoryFilter('All');
               setEntryFilter('All');
             }}
-            className="flex-1 py-3 text-center text-sm font-semibold transition-all duration-200 relative"
+            className="flex-1 py-3 text-center text-[12px] font-semibold transition-all duration-200 relative"
           >
             <span className={activeTab === 'your' ? 'text-brandText font-bold' : 'text-[#5C6168] hover:text-zinc-400'}>
               your hoods
@@ -299,7 +299,7 @@ function App() {
               setCategoryFilter('All');
               setEntryFilter('All');
             }}
-            className="flex-1 py-3 text-center text-sm font-semibold transition-all duration-200 relative"
+            className="flex-1 py-3 text-center text-[12px] font-semibold transition-all duration-200 relative"
           >
             <span className={activeTab === 'other' ? 'text-brandText font-bold' : 'text-[#5C6168] hover:text-zinc-400'}>
               other hoods
@@ -332,7 +332,7 @@ function App() {
         )}
 
         {/* 3. Event List Section with Timeline */}
-        <main className="flex-1 px-4 py-6 relative select-none">
+        <main className="flex-1 px-5 py-5 relative select-none">
 
           {filteredEvents.length === 0 ? (
             <div className="py-24 text-center flex flex-col items-center justify-center animate-fadeIn">
@@ -343,10 +343,10 @@ function App() {
               <p className="text-zinc-600 text-xs px-12">Try clearing your active filters or create a new event in this hood!</p>
             </div>
           ) : (
-            <div className="relative pl-7 flex flex-col gap-8">
+            <div className="relative pl-6 flex flex-col gap-7">
 
               {/* Central Vertical Dashed Timeline Track */}
-              <div className="absolute left-[15px] top-3 bottom-3 w-0 border-l border-dashed border-zinc-800 z-0"></div>
+              <div className="absolute left-[13px] top-3 bottom-3 w-0 border-l border-dashed border-[#262628] z-0"></div>
 
               {/* Day Section: Today */}
               {groupedEvents.Today && groupedEvents.Today.length > 0 && (
@@ -724,7 +724,7 @@ function EventCard({ event, onClick }) {
   return (
     <div
       onClick={onClick}
-      className="bg-brandCard border border-brandBorder rounded-[20px] p-4 flex justify-between items-start gap-4 hover:border-zinc-800 hover:bg-zinc-950/60 hover:shadow-[0_4px_20px_rgba(0,0,0,0.5)] active:scale-[0.99] transition-all duration-300 cursor-pointer group relative overflow-hidden"
+      className="bg-[#050505] border border-[#2f3336] rounded-[10px] p-3 flex justify-between items-start gap-3 active:scale-[0.99] transition-all duration-300 cursor-pointer group relative overflow-hidden"
     >
       {/* Event Details (Left side) */}
       <div className="flex-1 flex flex-col">
@@ -734,12 +734,14 @@ function EventCard({ event, onClick }) {
         </span>
 
         {/* Title */}
-        <h3 className="text-brandText text-sm font-bold leading-snug group-hover:text-white transition-colors tracking-wide mb-1.5">
+        <h3 className="text-[#e7e9ea] text-[12px] font-bold leading-snug mb-1">
           {event.title}
         </h3>
 
         {/* Location Pin & text */}
-        <div className="flex items-center gap-1 text-brandMuted text-[11px] font-normal mb-3">
+        <div 
+        className="flex items-center gap-1 text-[#676767] text-[10px] font-normal mb-2"
+        >
           <LocationIcon />
           <span className="group-hover:text-zinc-300 transition-colors truncate max-w-[190px]">
             {event.location}
@@ -749,7 +751,7 @@ function EventCard({ event, onClick }) {
         {/* Badges Container */}
         <div className="flex flex-wrap items-center gap-1.5 select-none">
           {/* Main Category Badge (Solid white with black text and tag icon) */}
-          <span className="inline-flex items-center gap-1 bg-white text-black text-[10px] font-bold px-2 py-0.5 rounded-[5px] shadow-sm">
+          <span className="inline-flex items-center gap-1 bg-[#e7e9ea] text-black text-[9px] font-bold px-2 py-0.5 rounded-[4px]">
             <TagIcon />
             {event.category}
           </span>
@@ -758,7 +760,7 @@ function EventCard({ event, onClick }) {
           {event.badges.map((badge, idx) => (
             <span
               key={idx}
-              className="inline-flex items-center gap-1 bg-black border border-brandBorder text-brandText text-[10px] font-normal px-2 py-0.5 rounded-[5px] group-hover:border-zinc-800 transition-colors"
+              className="inline-flex items-center gap-1 bg-black border border-[#2f3336] text-[#e7e9ea] text-[9px] font-normal px-2 py-0.5 rounded-[4px]"
             >
               <span>{badge.emoji}</span>
               <span>{badge.text}</span>
@@ -768,7 +770,7 @@ function EventCard({ event, onClick }) {
       </div>
 
       {/* Event Thumbnail (Right side) */}
-      <div className="w-[82px] h-[82px] rounded-[15px] overflow-hidden flex-shrink-0 border border-brandBorder relative group-hover:border-zinc-800 transition-colors">
+      <div className="w-[74px] h-[74px] rounded-[6px] overflow-hidden flex-shrink-0 border border-[#2f3336] relative">
         <img
           src={event.image}
           alt={event.title}
