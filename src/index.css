@@ -1,8 +1,20 @@
 @import "tailwindcss";
+
+@theme {
+  --color-brandDark: #000000;
+  --color-brandSurface: #262628;
+  --color-brandCard: #111111;
+  --color-brandBorder: #2f3336;
+  --color-brandText: #e7e9ea;
+  --color-brandMuted: #676767;
+  --color-brandSoft: #616161;
+  --color-brandPink: #f06cb7;
+}
+
 body {
   margin: 0;
   background-color: #000000;
-  color: #E7E9EA;
+  color: #e7e9ea;
   font-family: "Plus Jakarta Sans", "Inter", sans-serif;
 }
 
