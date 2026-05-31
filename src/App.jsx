@@ -2,10 +2,10 @@ import { useState, useMemo } from 'react'
 
 // SVG Icons inlined for reliability and pixel-perfect rendering
 const MenuIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white hover:opacity-80 transition-opacity">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-[#E7E9EA] hover:opacity-80 transition-opacity">
     <path d="M3 7H21" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     <path d="M9.49219 12H21.0022" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    <path d="M3 12H5.99" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    <path d="M3 12H5.99" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="2 2" />
     <path d="M3 17H21" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
   </svg>
 );
@@ -19,7 +19,7 @@ const SnippetLogo = () => (
 );
 
 const LocationIcon = () => (
-  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-brandMuted">
+  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-[#E7E9EA] flex-shrink-0">
     <path d="M5.9975 6.71497C6.85906 6.71497 7.5575 6.01654 7.5575 5.15497C7.5575 4.29341 6.85906 3.59497 5.9975 3.59497C5.13594 3.59497 4.4375 4.29341 4.4375 5.15497C4.4375 6.01654 5.13594 6.71497 5.9975 6.71497Z" stroke="currentColor" />
     <path d="M1.80888 4.245C2.79388 -0.0849988 9.20888 -0.0799987 10.1889 4.25C10.7639 6.79 9.18388 8.94 7.79888 10.27C6.79388 11.24 5.20388 11.24 4.19388 10.27C2.81388 8.94 1.23388 6.785 1.80888 4.245Z" stroke="currentColor" />
   </svg>
@@ -231,21 +231,21 @@ function App() {
     <div className="flex-1 bg-black min-h-screen text-brandText flex flex-col justify-start items-center p-0 md:py-6">
 
       {/* Container simulating high fidelity mobile app layout on desktop */}
-      <div className="w-full max-w-[402px] bg-black min-h-screen md:min-h-[800px] md:max-h-[850px] md:border-[8px] md:border-[#262628] flex flex-col relative overflow-y-auto overflow-x-hidden scrollbar-thin">
+      <div className="w-[372px] h-[804px] bg-black flex flex-col relative overflow-y-auto overflow-x-hidden scrollbar-thin">
 
         {/* Mobile Status Bar simulation on desktop */}
         <div className="hidden md:flex justify-between items-center px-6 py-2.5 text-[11px] font-medium text-zinc-500 bg-black select-none border-b border-zinc-950">
           <span>9:41</span>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.17 19.58 10.53 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z" /></svg>
             <span className="w-5 h-2.5 border border-zinc-500 rounded-sm relative after:content-[''] after:absolute after:top-[1px] after:right-[-2px] after:w-0.5 after:h-1.2 after:bg-zinc-500"></span>
           </div>
         </div>
 
         {/* 1. Header (Navbar) */}
-        <header className="flex justify-between items-center px-5 py-4 sticky top-0 bg-black z-30 select-none border-b border-[#111111]">
-          <div className="flex items-center gap-3">
-            <button className="p-1 hover:bg-zinc-900 rounded-lg transition-colors">
+        <header className="flex justify-between items-center px-[16px] h-[49px] bg-black z-30 select-none border-t border-b border-[#262626]">
+          <div className="flex items-center gap-[13px]">
+            <button className="p-0 hover:bg-zinc-900 rounded-lg transition-colors">
               <MenuIcon />
             </button>
             <div className="cursor-pointer transition-transform hover:scale-105 active:scale-95">
@@ -253,22 +253,23 @@ function App() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-[10px]">
             <button
               onClick={() => {
                 setNewDay(activeTab === 'your' ? 'Today' : 'Tomorrow');
                 setNewDayOfWeek(activeTab === 'your' ? 'Tuesday' : 'Wednesday');
                 setIsCreateOpen(true);
               }}
-              className="px-3.5 py-1.5 rounded-full border border-brandBorder text-xs font-semibold text-brandText bg-black hover:border-brandPink hover:text-brandPink hover:shadow-[0_0_12px_rgba(240,108,183,0.15)] transition-all duration-200"
+              className="w-[94px] h-[27px] rounded-[25px] border-[0.5px] border-[#2F3336] font-['Inter'] text-[12px] font-normal leading-[100%] tracking-[0%] text-[#E7E9EA] bg-black hover:border-brandPink hover:text-brandPink transition-all duration-200"
             >
               create event
             </button>
+
             <button
               onClick={() => setIsFilterOpen(true)}
-              className={`px-4 py-1.5 rounded-full border border-[#2f3336] text-[10px] font-semibold text-brandText bg-black hover:border-brandPink hover:text-brandPink transition-all duration-200 ${categoryFilter !== 'All' || entryFilter !== 'All'
-                ? 'border-brandPink text-brandPink shadow-[0_0_10px_rgba(240,108,183,0.1)]'
-                : 'border-[#2f3336] text-brandText hover:border-white'
+              className={`w-[55px] h-[27px] rounded-[25px] border-[0.5px] font-['Inter'] text-[12px] font-normal leading-[100%] tracking-[0%] bg-black transition-all duration-200 ${categoryFilter !== 'All' || entryFilter !== 'All'
+                ? 'border-brandPink text-brandPink'
+                : 'border-[#2F3336] text-[#E7E9EA] hover:border-white'
                 }`}
             >
               filter
@@ -277,35 +278,36 @@ function App() {
         </header>
 
         {/* 2. Interactive Navigation Tabs */}
-        <nav className="flex border-b border-[#111111] relative z-20 select-none">
+        <nav className="flex border-b border-[#262626] relative z-20 select-none h-[44px]">
           <button
             onClick={() => {
               setActiveTab('your');
               setCategoryFilter('All');
               setEntryFilter('All');
             }}
-            className="flex-1 py-3 text-center text-[12px] font-semibold transition-all duration-200 relative"
+            className="flex-1 text-center font-['Inter'] text-[14px] font-semibold leading-[100%] tracking-[0%] transition-all duration-200 relative flex items-center justify-center"
           >
-            <span className={activeTab === 'your' ? 'text-brandText font-bold' : 'text-[#5C6168] hover:text-zinc-400'}>
+            <span className={activeTab === 'your' ? 'text-[#E7E9EA]' : 'text-[#676767] hover:text-zinc-400'}>
               your hoods
             </span>
             {activeTab === 'your' && (
-              <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-white rounded-t-full transition-transform duration-300"></span>
+              <span className="absolute bottom-0 left-[26%] w-[100px] h-[1px] rounded-[30px] bg-[#E7E9EA]"></span>
             )}
           </button>
+
           <button
             onClick={() => {
               setActiveTab('other');
               setCategoryFilter('All');
               setEntryFilter('All');
             }}
-            className="flex-1 py-3 text-center text-[12px] font-semibold transition-all duration-200 relative"
+            className="flex-1 text-center font-['Inter'] text-[14px] font-semibold leading-[100%] tracking-[0%] transition-all duration-200 relative flex items-center justify-center"
           >
-            <span className={activeTab === 'other' ? 'text-brandText font-bold' : 'text-[#5C6168] hover:text-zinc-400'}>
+            <span className={activeTab === 'other' ? 'text-[#E7E9EA]' : 'text-[#676767] hover:text-zinc-400'}>
               other hoods
             </span>
             {activeTab === 'other' && (
-              <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-white rounded-t-full transition-transform duration-300"></span>
+              <span className="absolute bottom-0 left-[26%] w-[100px] h-[1px] rounded-[30px] bg-[#E7E9EA]"></span>
             )}
           </button>
         </nav>
@@ -332,7 +334,7 @@ function App() {
         )}
 
         {/* 3. Event List Section with Timeline */}
-        <main className="flex-1 px-5 py-5 relative select-none">
+        <main className="flex-1 px-[20px] py-[18px] relative select-none">
 
           {filteredEvents.length === 0 ? (
             <div className="py-24 text-center flex flex-col items-center justify-center animate-fadeIn">
@@ -343,26 +345,26 @@ function App() {
               <p className="text-zinc-600 text-xs px-12">Try clearing your active filters or create a new event in this hood!</p>
             </div>
           ) : (
-            <div className="relative pl-6 flex flex-col gap-7">
+            <div className="relative pl-[12px] flex flex-col gap-[16px]">
 
               {/* Central Vertical Dashed Timeline Track */}
-              <div className="absolute left-[13px] top-3 bottom-3 w-0 border-l border-dashed border-[#262628] z-0"></div>
+              <div className="absolute left-[-12px] top-[18px] bottom-[0px] w-0 z-0" style={{borderLeft: '3px dashed #262626', borderImage: 'repeating-linear-gradient(#262626 0, #262626 4px, transparent 4px, transparent 8px) 1'}}></div>
 
               {/* Day Section: Today */}
               {groupedEvents.Today && groupedEvents.Today.length > 0 && (
-                <section className="relative flex flex-col gap-4 animate-slideUp">
+                <section className="relative flex flex-col gap-[10px] animate-slideUp">
 
                   {/* Timeline circular node for Today */}
-                  <div className="absolute left-[-21px] top-1 w-2.5 h-2.5 rounded-full bg-white border border-black z-10 shadow-[0_0_8px_rgba(255,255,255,0.4)]"></div>
+                  <div className="absolute left-[-27px] top-[2px] w-[7px] h-[7px] rounded-full bg-[#E7E9EA] z-10"></div>
 
                   {/* Section Title Header */}
-                  <div className="flex items-baseline gap-2 mb-1">
-                    <h2 className="text-brandText text-sm font-bold tracking-wide">Today</h2>
-                    <span className="text-brandMuted text-xs font-normal">Tuesday</span>
+                  <div className="flex items-baseline gap-[8px] mb-[10px]">
+                    <h2 className="text-[#E7E9EA] font-['Inter'] text-[12px] font-semibold leading-[100%] tracking-[0%]">Today</h2>
+                    <span className="text-[#676767] font-['Inter'] text-[12px] font-semibold leading-[100%] tracking-[0%]">Tuesday</span>
                   </div>
 
                   {/* Cards container */}
-                  <div className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-[8px]">
                     {groupedEvents.Today.map((event) => (
                       <EventCard
                         key={event.id}
@@ -376,19 +378,18 @@ function App() {
 
               {/* Day Section: Tomorrow */}
               {groupedEvents.Tomorrow && groupedEvents.Tomorrow.length > 0 && (
-                <section className="relative flex flex-col gap-4 animate-slideUp">
+                <section className="relative flex flex-col gap-[10px] animate-slideUp">
 
                   {/* Timeline circular node for Tomorrow */}
-                  <div className="absolute left-[-21px] top-1 w-2.5 h-2.5 rounded-full bg-white border border-black z-10 shadow-[0_0_8px_rgba(255,255,255,0.4)]"></div>
-
+                  <div className="absolute left-[-27px] top-[2px] w-[7px] h-[7px] rounded-full bg-[#E7E9EA] z-10"></div>
                   {/* Section Title Header */}
-                  <div className="flex items-baseline gap-2 mb-1">
-                    <h2 className="text-brandText text-sm font-bold tracking-wide">Tomorrow</h2>
-                    <span className="text-brandMuted text-xs font-normal">Wednesday</span>
+                  <div className="flex items-baseline gap-[8px] mb-[10px]">
+                    <h2 className="text-[#E7E9EA] font-['Inter'] text-[12px] font-semibold leading-[100%] tracking-[0%]">Tomorrow</h2>
+                    <span className="text-[#676767] font-['Inter'] text-[12px] font-semibold leading-[100%] tracking-[0%]">Wednesday</span>
                   </div>
 
                   {/* Cards container */}
-                  <div className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-[8px]">
                     {groupedEvents.Tomorrow.map((event) => (
                       <EventCard
                         key={event.id}
@@ -719,69 +720,93 @@ function App() {
 // Inner Component for Reusable Event Cards
 function EventCard({ event, onClick }) {
   // Check if it is the Debate with entry or Free
-  const isDebateWithFee = event.category === 'Debate' && event.badges.some(b => b.text.includes('100 Entry'));
+  const isDebateWithFee =
+    event.category === 'Debate' &&
+    event.badges.some(b => b.text.includes('100 Entry'));
 
   return (
     <div
       onClick={onClick}
-      className="bg-[#050505] border border-[#2f3336] rounded-[10px] p-3 flex justify-between items-start gap-3 active:scale-[0.99] transition-all duration-300 cursor-pointer group relative overflow-hidden"
+      className="bg-black border border-[#2F3336] rounded-[10px] w-full h-[149px] px-[10px] py-[10px] flex justify-between items-start gap-[10px] active:scale-[0.99] transition-all duration-300 cursor-pointer group relative overflow-hidden"
     >
       {/* Event Details (Left side) */}
-      <div className="flex-1 flex flex-col">
+      <div className="flex flex-col w-[220px] flex-shrink-0">
+
         {/* Time */}
-        <span className="text-brandMuted text-[10px] font-medium mb-1 tracking-wider uppercase">
+        <span className="text-[#616161] font-['Inter'] text-[10px] font-medium leading-[100%] tracking-[0%] mb-[6px]">
           {event.time}
         </span>
 
         {/* Title */}
-        <h3 className="text-[#e7e9ea] text-[12px] font-bold leading-snug mb-1">
+        <h3 className="text-[#E7E9EA] font-['Inter'] text-[15px] font-semibold leading-[18px] mb-[4px] truncate max-w-[190px]">
           {event.title}
         </h3>
 
         {/* Location Pin & text */}
-        <div 
-        className="flex items-center gap-1 text-[#676767] text-[10px] font-normal mb-2"
-        >
+        <div className="flex items-center gap-[4px] text-[#E7E9EA] font-['Inter'] text-[12px] font-normal leading-[100%] tracking-[0%] mb-[11px]">
           <LocationIcon />
-          <span className="group-hover:text-zinc-300 transition-colors truncate max-w-[190px]">
+          <span className="max-w-[170px] whitespace-nowrap overflow-hidden text-ellipsis">
             {event.location}
           </span>
         </div>
 
         {/* Badges Container */}
-        <div className="flex flex-wrap items-center gap-1.5 select-none">
-          {/* Main Category Badge (Solid white with black text and tag icon) */}
-          <span className="inline-flex items-center gap-1 bg-[#e7e9ea] text-black text-[9px] font-bold px-2 py-0.5 rounded-[4px]">
-            <TagIcon />
-            {event.category}
-          </span>
+        <div className="flex flex-col gap-[6px] select-none">
 
-          {/* Sub Badges */}
-          {event.badges.map((badge, idx) => (
-            <span
-              key={idx}
-              className="inline-flex items-center gap-1 bg-black border border-[#2f3336] text-[#e7e9ea] text-[9px] font-normal px-2 py-0.5 rounded-[4px]"
-            >
-              <span>{badge.emoji}</span>
-              <span>{badge.text}</span>
+          {/* Main Category Badge */}
+          <div>
+            <span className="inline-flex items-center justify-center gap-[6px] bg-[#E7E9EA] text-black h-[24px] px-[10px] rounded-[7px] font-['Inter'] text-[12px] font-semibold leading-[100%] tracking-[0%]">
+              <TagIcon />
+              <span>{event.category}</span>
             </span>
-          ))}
+          </div>
+
+          {/* Prize Pool / Entry / Free Entry */}
+          <div className="flex items-center gap-[6px] flex-nowrap">
+            {event.badges.map((badge, idx) => {
+              const isPrizePool =
+                badge.text.includes('Prize Pool');
+
+              const isEntryFee =
+                badge.text.includes('100 Entry');
+
+              const isFreeEntry =
+                badge.text.toLowerCase().includes('free');
+
+              return (
+                <span
+                  key={idx}
+                  className={
+                    isPrizePool
+                      ? "inline-flex items-center justify-center gap-[4px] bg-black border border-[#2F3336] text-[#E7E9EA] h-[24px] px-[8px] rounded-[7px] text-[12px] font-normal leading-[100%] tracking-[0%] whitespace-nowrap"
+                      : isEntryFee
+                        ? "inline-flex items-center justify-center gap-[4px] bg-black border border-[#2F3336] text-[#E7E9EA] h-[24px] px-[8px] rounded-[7px] text-[12px] font-normal leading-none whitespace-nowrap"
+                        : isFreeEntry
+                          ? "inline-flex items-center justify-center gap-[4px] bg-black border border-[#2F3336] text-[#E7E9EA] h-[24px] px-[8px] rounded-[7px] text-[12px] font-normal leading-none whitespace-nowrap"
+                          : "inline-flex items-center justify-center gap-[4px] bg-black border border-[#2F3336] text-[#E7E9EA] h-[24px] px-[8px] rounded-[7px] text-[12px] font-normal leading-none whitespace-nowrap"
+                  }
+                >
+                  <span className="leading-[100%] font-['Inter'] text-[12px]">{badge.emoji}</span>
+                  <span className="leading-[100%] font-['Inter'] text-[12px] font-normal tracking-[0%]">{badge.text}</span>
+                </span>
+              );
+            })}
+          </div>
+
         </div>
       </div>
 
       {/* Event Thumbnail (Right side) */}
-      <div className="w-[74px] h-[74px] rounded-[6px] overflow-hidden flex-shrink-0 border border-[#2f3336] relative">
+      <div className="w-[78px] h-[78px] rounded-[7px] mt-[6px] overflow-hidden flex-shrink-0 relative">
         <img
           src={event.image}
           alt={event.title}
           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
           loading="lazy"
         />
-        {/* Soft overlay gradient on hover */}
-        <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-all"></div>
       </div>
+
     </div>
   );
 }
-
 export default App;
